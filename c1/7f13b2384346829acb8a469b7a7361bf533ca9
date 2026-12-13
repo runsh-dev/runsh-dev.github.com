@@ -1,0 +1,25 @@
+docs/.vitepress/theme/components/VPDoc.vue
+  s_ab3bc654176aa9::t_0537810fb59591 236-237
+docs/.vitepress/theme/styles/vars.scss
+  s_ab3bc654176aa9::t_0537810fb59591 25,104-106
+docs/.vitepress/theme/components/ArticleHeader.vue
+  s_ab3bc654176aa9::t_0537810fb59591 25-27,47-50,64-67,103-104,106-117,123,125,132-133,139-141,144-146
+docs/.vitepress/theme/README.md
+  s_ab3bc654176aa9::t_32cfe88adad2f8 9,19-21,26,30,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "c17f13b2384346829acb8a469b7a7361bf533ca9",
+  "prompts": {},
+  "sessions": {
+    "s_ab3bc654176aa9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26fc4-e8de-7d92-b5ac-a475e5258345",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "itsLink <okwfeng@gmail.com>"
+    }
+  }
+}
