@@ -1,0 +1,23 @@
+docs/.vitepress/theme/README.md
+  s_ab3bc654176aa9::t_163f28fc966d30 30
+docs/.vitepress/config.ts
+  s_ab3bc654176aa9::t_163f28fc966d30 163
+docs/.vitepress/theme/styles/yohaku.scss
+  s_ab3bc654176aa9::t_163f28fc966d30 330-357
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "2b98701e1dd436553250e079bc83c6bb31792dd2",
+  "prompts": {},
+  "sessions": {
+    "s_ab3bc654176aa9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26fc4-e8de-7d92-b5ac-a475e5258345",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "itsLink <okwfeng@gmail.com>"
+    }
+  }
+}
