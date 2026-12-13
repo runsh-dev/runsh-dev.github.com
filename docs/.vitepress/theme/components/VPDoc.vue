@@ -233,7 +233,8 @@ const pageName = computed(() =>
 }
 
 .VPDoc.is-post-detail {
-  padding-top: 56px;
+  padding-top: clamp(12px, 3vw, 32px);
+  font-size: var(--yohaku-reading-size);
 }
 
 .VPDoc.is-post-detail .content-container {

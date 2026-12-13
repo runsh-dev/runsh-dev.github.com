@@ -22,7 +22,9 @@ const date = computed(() => {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   return value.defaultDate || value.raw || "";
 });
-const displayDate = computed(() => date.value.replaceAll("-", "·"));
+const displayDate = computed(() =>
+  date.value.replace(/^(\d{4})-0?(\d{1,2})-0?(\d{1,2})$/, "$1 年 $2 月 $3 日"),
+);
 const tags = computed<string[]>(() => frontmatter.value.tags || []);
 const category = computed(() => {
   const categories = frontmatter.value.categories;
@@ -37,16 +39,15 @@ const categoryLink = computed(() => {
   return "";
 });
 const author = computed(() => frontmatter.value.author || "RUNSH");
-const authorInitial = computed(() => author.value.slice(0, 1).toUpperCase());
 const readingTime = computed(() => frontmatter.value.readingTime || 1);
 </script>
 
 <template>
   <header class="article-header" :class="{ 'is-post': props.isPost }">
-    <a v-if="props.isPost" class="back-to-posts" :href="withBase('/articles')"
-      ><span aria-hidden="true">←</span> 所有文章</a
-    >
-    <div v-if="props.isPost" class="post-meta">
+    <div v-if="props.isPost" class="post-nav">
+      <a class="back-to-posts" :href="withBase('/articles')">
+        <span aria-hidden="true">←</span> 所有文章
+      </a>
       <a
         v-if="categoryLink"
         class="post-category"
@@ -54,22 +55,16 @@ const readingTime = computed(() => frontmatter.value.readingTime || 1);
         >{{ category }}</a
       >
       <span v-else class="post-category">{{ category }}</span>
-      <time v-if="date" :datetime="date">{{ displayDate }}</time>
-      <span>约 {{ readingTime }} 分钟</span>
     </div>
     <p v-else class="article-eyebrow">LIFE & BLOG · {{ date || "JOURNAL" }}</p>
 
     <h1>{{ title }}</h1>
     <p v-if="subtitle" class="article-subtitle">{{ subtitle }}</p>
 
-    <div v-if="props.isPost" class="post-author">
-      <span class="post-author-avatar" aria-hidden="true">{{
-        authorInitial
-      }}</span>
-      <div>
-        <span class="post-author-name">{{ author }}</span>
-        <span class="post-author-date">{{ displayDate }} · RUNSH.DEV</span>
-      </div>
+    <div v-if="props.isPost" class="post-meta">
+      <span class="post-author-name">{{ author }}</span>
+      <time v-if="date" :datetime="date">{{ displayDate }}</time>
+      <span>阅读约 {{ readingTime }} 分钟</span>
     </div>
 
     <div v-else-if="tags.length" class="article-meta" aria-label="文章标签">
@@ -105,42 +100,50 @@ const readingTime = computed(() => frontmatter.value.readingTime || 1);
 }
 
 .article-header.is-post {
-  margin-bottom: 36px;
-  border-bottom: 0;
-  padding: 0;
+  margin-bottom: 24px;
+  padding: 0 0 16px;
 }
-.back-to-posts {
+
+.post-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--yohaku-neutral-7);
+  font-size: 0.8125rem;
+}
+
+.post-nav a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  margin-bottom: 1.75rem;
   color: var(--yohaku-link-color);
-  font-size: 0.8125rem;
+  text-decoration: none;
 }
-.back-to-posts:hover {
+.post-nav a:hover {
   color: var(--yohaku-link-hover);
 }
 
 .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 22px;
-  font-family: var(--vp-font-family-base);
+  row-gap: 4px;
+  margin-top: 8px;
   font-size: 0.8125rem;
   line-height: 1.5;
-  letter-spacing: 0.04em;
   color: var(--yohaku-neutral-7);
 }
 
-.post-category {
-  color: var(--yohaku-link-color);
-  text-decoration: none;
+.post-meta > * + *::before {
+  margin-inline: 0.5rem;
+  content: "·";
 }
 
-a.post-category:hover {
-  color: var(--yohaku-link-hover);
+.post-author-name {
+  color: var(--yohaku-neutral-10);
+  overflow-wrap: anywhere;
 }
 
 .article-eyebrow {
@@ -170,49 +173,6 @@ h1 {
   font-family: var(--content-container-font-family-base);
   font-size: var(--yohaku-reading-size);
   line-height: var(--yohaku-reading-leading);
-  color: var(--yohaku-neutral-7);
-}
-
-.post-author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 24px;
-  border-bottom: 1px solid var(--yohaku-border);
-  padding-bottom: 18px;
-}
-
-.post-author-avatar {
-  display: grid;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border: 1px solid var(--yohaku-border);
-  border-radius: 50%;
-  background: var(--yohaku-accent-soft);
-  font-family: var(--content-container-font-family-base);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--yohaku-neutral-9);
-}
-
-.post-author-name,
-.post-author-date {
-  display: block;
-}
-
-.post-author-name {
-  font-family: var(--content-container-font-family-base);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--yohaku-neutral-10);
-}
-
-.post-author-date {
-  margin-top: 2px;
-  font-family: var(--vp-font-family-base);
-  font-size: 0.8125rem;
   color: var(--yohaku-neutral-7);
 }
 
@@ -261,17 +221,6 @@ h1 {
   .article-header {
     margin-bottom: 40px;
     padding-bottom: 32px;
-  }
-
-  .article-header.is-post {
-    margin-bottom: 28px;
-    padding-bottom: 0;
-  }
-
-  .post-meta {
-    gap: 8px 12px;
-    margin-bottom: 18px;
-    font-size: 0.8125rem;
   }
 
   .header-image {

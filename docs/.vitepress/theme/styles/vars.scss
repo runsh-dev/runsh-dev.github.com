@@ -22,7 +22,7 @@
   --yohaku-accent-soft: #edf5ff;
   --yohaku-ochre: #90652c;
   --yohaku-ochre-soft: #f8f0e4;
-  // Source Han Serif specimen: 1041px column, responsive side gutters.
+  // Default document layout. Posts use a narrower reading column.
   --yohaku-reading-width: 65.0625rem;
   --yohaku-reading-gutter: 2.5rem;
   // Reading sizes use rem to respect browser text scaling.
@@ -99,6 +99,11 @@
   --hover-color: var(--yohaku-neutral-2);
   --header-height: auto;
   accent-color: var(--yohaku-accent);
+}
+
+.yohaku-post-page {
+  --yohaku-reading-width: 42em;
+  --yohaku-reading-size: 1.125rem;
 }
 
 .dark {
