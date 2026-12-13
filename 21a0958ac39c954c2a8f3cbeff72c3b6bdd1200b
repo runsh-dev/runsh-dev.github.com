@@ -1,0 +1,14 @@
+docs/posts/2026/20261203.md
+  h_ab0d387c106ca1 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "21a0958ac39c954c2a8f3cbeff72c3b6bdd1200b",
+  "prompts": {},
+  "humans": {
+    "h_ab0d387c106ca1": {
+      "author": "okwfeng <wangfeng@trip.com>"
+    }
+  }
+}
