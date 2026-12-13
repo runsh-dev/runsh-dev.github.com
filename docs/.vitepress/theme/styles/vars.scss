@@ -22,9 +22,9 @@
   --yohaku-accent-soft: #edf5ff;
   --yohaku-ochre: #90652c;
   --yohaku-ochre-soft: #f8f0e4;
-  // Default document layout. Posts use a narrower reading column.
-  --yohaku-reading-width: 65.0625rem;
-  --yohaku-reading-gutter: 2.5rem;
+  // The homepage Blog panel defines the shared page width and side gutters.
+  --vp-layout-max-width: 60.5rem;
+  --yohaku-page-gutter: 1.75rem;
   // Reading sizes use rem to respect browser text scaling.
   --yohaku-reading-size: 1rem;
   --yohaku-reading-leading: 1.85;
@@ -91,7 +91,6 @@
 
   --vp-nav-bg-color: rgba(255, 255, 255, 0.78);
   --vp-sidebar-bg-color: var(--yohaku-neutral-1);
-  --vp-layout-max-width: 1200px;
   --vp-nav-height: 64px;
 
   --border-color: var(--yohaku-border);
@@ -101,8 +100,13 @@
   accent-color: var(--yohaku-accent);
 }
 
+@media (max-width: 700px) {
+  :root {
+    --yohaku-page-gutter: 1.125rem;
+  }
+}
+
 .yohaku-post-page {
-  --yohaku-reading-width: 42em;
   --yohaku-reading-size: 1.125rem;
 }
 
@@ -148,6 +152,7 @@
 
 html {
   -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
   scrollbar-color: var(--yohaku-neutral-5) transparent;
   scrollbar-width: thin;
 }

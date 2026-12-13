@@ -35,9 +35,12 @@ button {
   background: transparent;
 }
 
-.VPDoc .content-container,
-.VPDoc.has-aside .content-container {
-  max-width: var(--yohaku-reading-width);
+.site-width,
+.Layout .VPNavBar > .wrapper > .container,
+.Layout .VPLocalNav > .container {
+  width: calc(100% - 2 * var(--yohaku-page-gutter));
+  max-width: var(--vp-layout-max-width);
+  margin-inline: auto;
 }
 
 .vp-doc {
@@ -327,61 +330,11 @@ button {
 .VPDocAsideOutline .outline-link.active {
   color: var(--yohaku-link-color);
 }
-.yohaku-post-page {
-  .VPSidebar {
-    display: none;
-  }
-
-  .VPNavBar > .wrapper,
-  .VPLocalNav,
-  .journal-footer {
-    padding-inline: var(--yohaku-reading-gutter);
-  }
-
-  .VPNavBar > .wrapper > .container,
-  .VPLocalNav > .container,
-  .journal-footer .footer-inner {
-    width: 100%;
-    max-width: var(--yohaku-reading-width);
-    margin-inline: auto;
-    font-size: var(--yohaku-reading-size);
-  }
-
-  .VPLocalNav .VPLocalNavOutlineDropdown {
-    padding-inline: 0;
-  }
-
-  // Align the 16px icon while retaining the 48px tap target.
-  .VPNavBarHamburger {
-    margin-inline-end: -16px;
-  }
-}
-
-@media (min-width: 960px) {
-  .yohaku-post-page .VPContent.has-sidebar {
-    margin: var(--vp-layout-top-height, 0px) auto 0;
-    padding-right: 0;
-    padding-left: 0;
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1300px) {
-  :root {
-    --yohaku-reading-width: 100%;
-    --yohaku-reading-gutter: 7.5rem;
-  }
-}
 
 @media (max-width: 768px) {
   .vp-doc th,
   .vp-doc td {
     padding: 10px 12px;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --yohaku-reading-gutter: 1.25rem;
   }
 }
 

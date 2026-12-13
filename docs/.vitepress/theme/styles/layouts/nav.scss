@@ -10,6 +10,15 @@
 .VPNav .VPNavBar .content-body {
   background: transparent;
 }
+.Layout .VPNavBar > .wrapper,
+.Layout .VPLocalNav .menu,
+.Layout .VPLocalNav .VPLocalNavOutlineDropdown {
+  padding-inline: 0;
+}
+// Align the 16px icon while retaining the 48px tap target.
+.VPNav .VPNavBarHamburger {
+  margin-inline-end: -16px;
+}
 .VPNavBar .divider {
   display: none;
 }
@@ -75,8 +84,31 @@
   padding-top: 1.5rem;
 }
 @media (min-width: 960px) {
-  .VPNavBar:not(.has-sidebar) .container {
-    max-width: 66rem;
+  // Keep sidebar pages in the same header layout as the rest of the site.
+  .Layout .VPNavBar.has-sidebar > .wrapper > .container {
+    > .title {
+      position: static;
+      width: auto;
+      background: transparent;
+    }
+    > .title,
+    > .content {
+      padding-inline: 0;
+    }
+    .VPNavBarTitle > .title {
+      border-bottom: 0;
+    }
+  }
+  .Layout .page-layout > .VPSidebar {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px));
+    flex: 0 0 var(--vp-sidebar-width);
+    max-height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px));
+    padding: 2rem 1.25rem;
+    width: auto;
+    .curtain {
+      display: none;
+    }
   }
 }
 @media (max-width: 959px) {

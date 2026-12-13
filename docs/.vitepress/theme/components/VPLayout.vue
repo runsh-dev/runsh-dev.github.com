@@ -64,79 +64,81 @@ provide("hero-image-slot-exists", heroImageSlotExists);
     </VPNav>
     <VPLocalNav :open="isSidebarOpen" @open-menu="openSidebar" />
 
-    <VPSidebar :open="isSidebarOpen">
-      <template #sidebar-nav-before>
-        <slot name="sidebar-nav-before" />
-      </template>
-      <template #sidebar-nav-after>
-        <slot name="sidebar-nav-after" />
-      </template>
-    </VPSidebar>
-    <VPContent class="theme-root-content">
-      <template #page-top>
-        <slot name="page-top" />
-      </template>
-      <template #page-bottom>
-        <slot name="page-bottom" />
-      </template>
+    <div class="page-layout site-width">
+      <VPSidebar :open="isSidebarOpen">
+        <template #sidebar-nav-before>
+          <slot name="sidebar-nav-before" />
+        </template>
+        <template #sidebar-nav-after>
+          <slot name="sidebar-nav-after" />
+        </template>
+      </VPSidebar>
+      <VPContent class="theme-root-content">
+        <template #page-top>
+          <slot name="page-top" />
+        </template>
+        <template #page-bottom>
+          <slot name="page-bottom" />
+        </template>
 
-      <template #not-found>
-        <slot name="not-found" />
-      </template>
-      <template #home-hero-before>
-        <slot name="home-hero-before" />
-      </template>
-      <template #home-hero-info>
-        <slot name="home-hero-info" />
-      </template>
-      <template #home-hero-image>
-        <slot name="home-hero-image" />
-      </template>
-      <template #home-hero-after>
-        <slot name="home-hero-after" />
-      </template>
-      <template #home-features-before>
-        <slot name="home-features-before" />
-      </template>
-      <template #home-features-after>
-        <slot name="home-features-after" />
-      </template>
+        <template #not-found>
+          <slot name="not-found" />
+        </template>
+        <template #home-hero-before>
+          <slot name="home-hero-before" />
+        </template>
+        <template #home-hero-info>
+          <slot name="home-hero-info" />
+        </template>
+        <template #home-hero-image>
+          <slot name="home-hero-image" />
+        </template>
+        <template #home-hero-after>
+          <slot name="home-hero-after" />
+        </template>
+        <template #home-features-before>
+          <slot name="home-features-before" />
+        </template>
+        <template #home-features-after>
+          <slot name="home-features-after" />
+        </template>
 
-      <template #doc-footer-before>
-        <slot name="doc-footer-before" />
-      </template>
-      <template #doc-before>
-        <slot name="doc-before" />
-      </template>
-      <template #doc-after>
-        <slot name="doc-after" />
-      </template>
-      <template #doc-top>
-        <slot name="doc-top" />
-      </template>
-      <template #doc-bottom>
-        <slot name="doc-bottom" />
-      </template>
+        <template #doc-footer-before>
+          <slot name="doc-footer-before" />
+        </template>
+        <template #doc-before>
+          <slot name="doc-before" />
+        </template>
+        <template #doc-after>
+          <slot name="doc-after" />
+        </template>
+        <template #doc-top>
+          <slot name="doc-top" />
+        </template>
+        <template #doc-bottom>
+          <slot name="doc-bottom" />
+        </template>
 
-      <template #aside-top>
-        <slot name="aside-top" />
-      </template>
-      <template #aside-bottom>
-        <slot name="aside-bottom" />
-      </template>
-      <template #aside-outline-before>
-        <slot name="aside-outline-before" />
-      </template>
-      <template #aside-outline-after>
-        <slot name="aside-outline-after" />
-      </template>
-      <template #aside-ads-before>
-        <slot name="aside-ads-before" />
-      </template>
-      <template #aside-ads-after>
-        <slot name="aside-ads-after" />
-      </template>
-    </VPContent>
+        <template #aside-top>
+          <slot name="aside-top" />
+        </template>
+        <template #aside-bottom>
+          <slot name="aside-bottom" />
+        </template>
+        <template #aside-outline-before>
+          <slot name="aside-outline-before" />
+        </template>
+        <template #aside-outline-after>
+          <slot name="aside-outline-after" />
+        </template>
+        <template #aside-ads-before>
+          <slot name="aside-ads-before" />
+        </template>
+        <template #aside-ads-after>
+          <slot name="aside-ads-after" />
+        </template>
+      </VPContent>
+    </div>
     <JournalFooter />
     <slot name="layout-bottom" />
   </div>
@@ -148,5 +150,19 @@ provide("hero-image-slot-exists", heroImageSlotExists);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+.page-layout {
+  display: flex;
+  flex-grow: 1;
+  align-items: flex-start;
+  gap: var(--yohaku-page-gutter);
+  margin-top: var(--vp-layout-top-height, 0px);
+}
+
+@media (min-width: 960px) {
+  .page-layout {
+    padding-top: var(--vp-nav-height);
+  }
 }
 </style>

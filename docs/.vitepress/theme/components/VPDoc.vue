@@ -79,84 +79,55 @@ const pageName = computed(() =>
 
 <style scoped>
 .VPDoc {
-  padding: 32px 24px 96px;
-  width: 100%;
-}
-
-.VPDoc .VPDocOutlineDropdown {
-  display: none;
-}
-
-@media (min-width: 960px) and (max-width: 1279px) {
-  .VPDoc .VPDocOutlineDropdown {
-    display: block;
-  }
+  padding-block: 32px 96px;
 }
 
 @media (min-width: 768px) {
   .VPDoc {
-    padding: 48px 32px 128px;
+    padding-block: 48px 128px;
   }
 }
 
 @media (min-width: 960px) {
   .VPDoc {
-    padding: 32px 32px 0;
-  }
-
-  .VPDoc:not(.has-sidebar) .container {
-    display: flex;
-    justify-content: center;
-    max-width: 992px;
-    font-family: var(--vp-font-family-base), serif;
-  }
-
-  .VPDoc:not(.has-sidebar) .content {
-    max-width: 752px;
+    padding-top: 32px;
   }
 }
 
-@media (min-width: 1280px) {
-  .VPDoc .container {
-    display: flex;
-    justify-content: center;
-    font-family: var(--vp-font-family-base), serif;
-  }
-
-  .VPDoc .aside {
-    display: block;
-  }
-}
-
-@media (min-width: 1440px) {
-  .VPDoc:not(.has-sidebar) .content {
-    max-width: 880px;
-  }
-
-  .VPDoc:not(.has-sidebar) .container {
-    max-width: 1104px;
-    font-family: var(--vp-font-family-base), serif;
-  }
+.VPDoc.is-post-detail {
+  padding-top: clamp(12px, 3vw, 32px);
+  font-size: var(--yohaku-reading-size);
 }
 
 .container {
-  margin: 0 auto;
-  width: 100%;
+  display: flex;
+  max-width: none;
   font-family: var(--vp-font-family-base), serif;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  font-family: var(--content-container-font-family-base), serif;
+}
+
+@media (min-width: 1280px) {
+  .aside:has(.VPDocAsideOutline.has-outline) {
+    display: block;
+  }
 }
 
 .aside {
   position: relative;
   display: none;
-  order: 2;
-  flex-grow: 1;
+  order: 1;
+  flex: 0 0 256px;
   padding-left: 32px;
-  width: 100%;
-  max-width: 256px;
 }
 
 .left-aside {
-  order: 1;
+  order: -1;
   padding-left: unset;
   padding-right: 32px;
 }
@@ -197,72 +168,9 @@ const pageName = computed(() =>
   padding-bottom: 32px;
 }
 
-.content {
-  position: relative;
-  margin: 0 auto;
-  width: 100%;
-}
-
-@media (min-width: 960px) {
-  .content {
-    padding: 0 32px 128px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .content {
-    order: 1;
-    margin: 0;
-    min-width: 640px;
-  }
-}
-
-.content-container {
-  margin: 0 auto;
-  font-family: var(--content-container-font-family-base), serif;
-}
-
-.VPDoc.has-aside .content-container {
-  max-width: 720px;
-}
-
 .external-link-icon-enabled :is(.vp-doc a[href*='://'], .vp-doc a[target='_blank'])::after
 {
   content: "";
   color: currentColor;
-}
-
-.VPDoc.is-post-detail {
-  padding-top: clamp(12px, 3vw, 32px);
-  font-size: var(--yohaku-reading-size);
-}
-
-.VPDoc.is-post-detail .content-container {
-  width: 100%;
-  max-width: var(--yohaku-reading-width);
-}
-
-.VPDoc:is(.is-post-detail, :not(.has-sidebar)) {
-  padding-inline: var(--yohaku-reading-gutter);
-}
-
-.VPDoc:is(.is-post-detail, :not(.has-sidebar)) .container {
-  display: block;
-  max-width: var(--yohaku-reading-width);
-}
-
-.VPDoc:is(.is-post-detail, :not(.has-sidebar)) .content {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-}
-
-@media (min-width: 960px) {
-  .VPDoc:is(.is-post-detail, :not(.has-sidebar)) .content {
-    padding-bottom: 128px;
-  }
 }
 </style>

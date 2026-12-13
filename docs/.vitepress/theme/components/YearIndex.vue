@@ -182,9 +182,7 @@ const formatDate = (date: {
 
 <style scoped>
 .year-index {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 64px 20px 104px;
+  padding-block: 64px 104px;
 }
 
 .year-header {
@@ -341,10 +339,6 @@ const formatDate = (date: {
 }
 
 @media (max-width: 640px) {
-  .year-index {
-    padding-top: 64px;
-  }
-
   .post-link {
     grid-template-columns: minmax(0, 1fr) 18px;
     gap: 8px 16px;

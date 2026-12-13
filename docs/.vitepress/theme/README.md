@@ -16,7 +16,7 @@
 | 中文字体   | 思源宋体（Noto Serif SC），按 Unicode 范围从 CDN 加载               |
 | 西文字体   | Lato（Google Fonts，400/700），英文与数字优先使用                    |
 | 文字颜色   | 浅色模式正文和标题 #000，辅助文字和链接悬停 #666                     |
-| 文章宽度   | 居中，最大 42em（默认 756px），手机两侧各留 20px                     |
+| 全站宽度   | 居中，最大 60.5rem（默认 968px），两侧至少各留 28px，700px 及以下各留 18px |
 | 文章字号   | 各屏幕统一 1.125rem（默认 18px）                                     |
 | 正文行高   | 1.85（文章默认 33.3px）                                              |
 | 正文字重   | Regular（400）                                                      |
@@ -27,7 +27,7 @@
 
 页面统一使用中西文混排字体和各屏幕尺寸下的标准字号，不提供字号或字体切换，也不再读取或保存阅读偏好。浏览器中已有的旧偏好不会影响页面排版。字体按 Unicode 范围匹配，中文标点保留思源宋体比例间距，西文标点使用系统字体；代码中的中文也使用思源宋体，西文保持默认等宽字体。
 
-文章详情页使用正文字号计算 42em 的最大宽度，顶部导航、标题、正文、上下篇导航和页脚内容共用同一栏。关于页等普通文档沿用原有宽度和 1rem 字号。代码保持默认 OpenType 间距。
+顶部导航、主内容区和页脚内容对齐首页 Blog 面板的外框。带侧栏的页面将侧栏和正文排在同一个内容区内。全站宽度和边距分别由 `--vp-layout-max-width` 和 `--yohaku-page-gutter` 控制，独立于文章字号。关于页等普通文档使用 1rem 字号。
 
 ## 交互与无障碍
 
@@ -39,7 +39,7 @@
 - styles/yohaku.scss：正文排版、焦点与无障碍样式。
 - styles/layouts/nav.scss：半透明导航与移动布局。
 - components/VPHome.vue、HomePostsPreview.vue：首页；摘要提取在 posts.data.ts。
-- components/VPDoc.vue、ArticleHeader.vue：阅读页布局和文章头部。
+- components/VPLayout.vue、VPDoc.vue、ArticleHeader.vue：全站布局、阅读页布局和文章头部。
 - components/JournalFooter.vue：通用页脚。
 - docs/public/journal-city.jpg：由已有 docs/publish/img.png 转换的压缩照片，原图保留。
 

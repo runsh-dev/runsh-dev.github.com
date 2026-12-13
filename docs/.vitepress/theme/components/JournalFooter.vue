@@ -1,17 +1,14 @@
 <script setup lang="ts">
 import { useData, withBase } from "vitepress";
-import { useSidebar } from "vitepress/dist/client/theme-default/composables/sidebar.js";
 const { theme, frontmatter } = useData();
-const { hasSidebar } = useSidebar();
 </script>
 
 <template>
   <footer
     v-if="theme.footer && frontmatter.footer !== false"
     class="journal-footer"
-    :class="{ 'has-sidebar': hasSidebar }"
   >
-    <div class="footer-inner">
+    <div class="footer-inner site-width">
       <div class="footer-brand">
         <a :href="withBase('/')"
           >Life & BLOG<span aria-hidden="true">.</span></a
@@ -45,8 +42,6 @@ const { hasSidebar } = useSidebar();
   align-items: start;
   justify-content: space-between;
   gap: 2rem;
-  width: min(100% - 5rem, 66rem);
-  margin: auto;
   padding: 2.5rem 0;
 }
 .footer-brand > a {
@@ -87,21 +82,8 @@ nav a:hover {
   font-size: 0.625rem;
   line-height: 1.8;
 }
-@media (min-width: 960px) {
-  .journal-footer.has-sidebar {
-    margin-left: var(--vp-sidebar-width);
-  }
-}
-@media (min-width: 1440px) {
-  .journal-footer.has-sidebar {
-    margin-left: calc(
-      (100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)
-    );
-  }
-}
 @media (max-width: 640px) {
   .footer-inner {
-    width: calc(100% - 2.5rem);
     flex-direction: column;
     gap: 1rem;
     padding: 2rem 0;

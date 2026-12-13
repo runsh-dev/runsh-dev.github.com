@@ -35,8 +35,6 @@ const total = computed(() =>
 
 <style scoped>
 .archives {
-  width: min(100% - 3.5rem, 60.5rem);
-  margin: 0 auto;
   padding: 3rem 0 6rem;
 }
 
@@ -103,7 +101,6 @@ section:first-of-type .archive-year {
 
 @media (max-width: 700px) {
   .archives {
-    width: calc(100% - 2.25rem);
     padding-top: 2rem;
   }
 

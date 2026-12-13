@@ -21,8 +21,6 @@ import HomePostsPreview from "./HomePostsPreview.vue";
   padding: 2.5rem 0 3rem;
 }
 .journal-panel {
-  width: min(100% - 3.5rem, 60.5rem);
-  margin: 0 auto;
   padding: 2.5rem 1.75rem 1.75rem;
   border: 1px solid var(--yohaku-border);
   border-radius: 1rem;
@@ -53,7 +51,6 @@ import HomePostsPreview from "./HomePostsPreview.vue";
     padding: 1.25rem 0 2rem;
   }
   .journal-panel {
-    width: calc(100% - 2.25rem);
     padding: 1.5rem 1.125rem 1.25rem;
     border-radius: 0.75rem;
   }
