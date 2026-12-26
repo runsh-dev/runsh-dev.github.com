@@ -1,0 +1,22 @@
+docs/posts/2026/20261226.md
+  s_78ff05f0965df3::t_b14afa63a38428 39,41-42,59,65,69,71,73
+  s_78ff05f0965df3::t_704ac9380c3cec 1-14,16,18-38,40,43-58,60-62,64,66-68,70,72,74-78,80-81
+  s_78ff05f0965df3::t_dc903ee64eb245 15,17
+  s_78ff05f0965df3::t_510d4153914afb 63,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "a6e16c53cde3a5853faa685c6c8ec717b854b32c",
+  "prompts": {},
+  "sessions": {
+    "s_78ff05f0965df3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b313-7ddb-76b2-a4b8-c8940b3bf7fa",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "itsLink <okwfeng@gmail.com>"
+    }
+  }
+}
